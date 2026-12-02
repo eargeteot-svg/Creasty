@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff">
+  <title>Creasty — Portfolio</title>
+  <link rel="preconnect" href="https://files.tapnow.media">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Pixel&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Geist,"PingFang SC",sans-serif;color:#14181d}body{overflow:hidden;background:#fff}.stage{height:100vh;min-height:600px;position:relative;overflow:hidden;touch-action:pan-y}.track{position:absolute;inset:0 auto auto 0;width:100%;height:100%;pointer-events:none}.item{position:absolute;left:0;top:0;width:clamp(170px,21.5vw,275px);aspect-ratio:1;border-radius:26px;overflow:visible;opacity:0;cursor:grab;pointer-events:auto;will-change:transform,opacity}.item img{width:100%;height:100%;object-fit:cover;border-radius:26px;box-shadow:0 10px 24px #0f17201f;transition:transform .4s}.item:hover img{transform:scale(1.04)}.cap{position:absolute;top:calc(100% + 14px);width:100%;text-align:center;font-size:10px;letter-spacing:.12em;color:#9aa1ab;white-space:nowrap;pointer-events:none}.text{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);width:min(100%,1000px);padding:24px;text-align:center;pointer-events:none}.eyebrow{font-size:15px;letter-spacing:.22em;margin-bottom:14px}.h{font:400 clamp(38px,4.3vw,55px)/.95 "Geist Pixel",Geist,sans-serif;letter-spacing:-.02em}.p{max-width:490px;margin:22px auto 0;font-size:15.5px;line-height:1.35;color:#969da8}.corner{position:fixed;top:28px;z-index:5;font-size:14px;letter-spacing:.18em;text-decoration:none;color:#1b1f24}.about{left:32px}.contact{right:32px}.overlay{position:fixed;inset:0;z-index:10;background:#fcfcfc;display:none;overflow:auto;padding:100px max(24px,8vw) 60px}.overlay.open{display:block}.overlay h1{font-size:clamp(42px,7vw,72px);letter-spacing:-.06em;margin:0 0 36px}.overlay p{font-size:16px;line-height:1.8;max-width:760px}.close{position:fixed;top:24px;left:24px;border:1px solid #111;border-radius:6px;padding:8px 18px;background:white;color:#111;text-decoration:none;font-size:12px}.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:54px}.projects a{min-height:180px;padding:24px;background:#f3f4f5;color:#111;text-decoration:none;display:flex;align-items:flex-end;font-size:18px;transition:background .25s}.projects a:hover{background:#e5e7eb}.contact-card{text-align:center;padding-top:12vh}.contact-card img{width:min(180px,45vw);height:auto;margin:32px auto}.muted{color:#999;font-size:13px!important}@media(max-width:600px){.corner{top:18px;font-size:11px}.about{left:16px}.contact{right:16px}.text{top:47%}.p{font-size:14px}.overlay{padding:80px 22px 40px}}
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <div class="track" id="track"></div>
+    <div class="text"><div class="eyebrow">MY WORK</div><div class="h">The most complete<br>view of the work</div><p class="p">A single frame never tells the whole story. That is why I bring stills, motion and fine detail together in one place.</p></div>
+  </main>
+  <a class="corner about" href="#about">About Creasty</a><a class="corner contact" href="#contact">Contact</a>
+  <section class="overlay" id="about"><a class="close" href="#">Home</a><h1>About Me</h1><h2>梁鑫阳 <span class="muted">@Creasty</span></h2><p>视觉设计师，具备从 0 到 1 的全链路项目闭环能力，专注品牌视觉体系、数字媒体与跨渠道设计。毕业于鲁迅美术学院，曾赴英国皇家艺术学院交流学习。</p><p><strong>TEL:</strong> 15524582151<br><strong>EM:</strong> <a href="mailto:Creasty0715@163.com">Creasty0715@163.com</a></p><div class="projects" id="projects"></div></section>
+  <section class="overlay contact-card" id="contact"><a class="close" href="#">Home</a><h1>Let’s discuss your<br>next idea</h1><p>梁鑫阳 · Creasty</p><p><a href="mailto:Creasty0715@163.com">Creasty0715@163.com</a></p><p class="muted">Studied at LAFA</p></section>
+  <script>
+    const works=[
+      ['品牌视觉','35f0c578-fb27-449c-9b47-e9d6776de5fd'],['电商设计','bb622aec-018e-44e5-80fb-0dc6b338708f'],['AIGC','202ecb8d-8303-4c8f-84d8-dd3c1f947104'],['线下空间','06b6ba18-f69c-43a0-aeff-46e8e0bf3230'],['直播间设计','7f6f8874-ca50-4c6f-96f5-8238535e0e61'],['拍摄','85c428de-6a70-4a2e-b8a3-ce87b4aeaa39'],['包装设计','a8d2cd48-6823-4f33-97ea-b974dcc2aa0b'],['绘画','a105a99c-07f1-4fbd-9044-46f72f6c029a'],['视频美指','5b134f23-8077-4400-b4d3-8e4fd1709d8f']];
+    const base='https://files.tapnow.media/api/conversation/storage/uploads/';
+    const track=document.querySelector('#track'),stage=document.querySelector('#stage');
+    works.forEach(([name,id])=>{const el=document.createElement('a');el.className='item';el.href='#about';el.innerHTML=`<img src="${base+id}" alt="${name}" draggable="false"><span class="cap">${name}</span>`;track.append(el)});
+    document.querySelector('#projects').innerHTML=works.map(([name])=>`<a href="#contact">${name} <span aria-hidden="true">↗</span></a>`).join('');
+    const els=[...document.querySelectorAll('.item')],N=els.length,step=25,total=N*step,wrap=a=>((a+total/2)%total+total)%total-total/2;let rot=-62.5,vel=0,drag=false,lastX=0,lastT=0,last=0;
+    function render(){const w=stage.clientWidth,size=els[0]?.getBoundingClientRect().width||220;els.forEach((el,i)=>{const a=wrap(i*step+rot),t=a*Math.PI/180,x=(.5+Math.sin(t)*.56)*w-size/2,y=.56*(1-Math.cos(t))*w-size/2,opacity=Math.max(0,Math.min(1,(88-Math.abs(a))/18));el.style.opacity=opacity;el.style.visibility=opacity<.01?'hidden':'visible';el.style.transform=`translate3d(${x}px,${y}px,0) rotate(${a*.85}deg)`})}
+    function frame(ts){const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;if(!drag){rot+=vel*dt;vel*=Math.pow(.92,dt*60);if(Math.abs(vel)<.02)vel=0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)rot+=3*dt}render();requestAnimationFrame(frame)}
+    stage.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastT=performance.now();vel=0;stage.setPointerCapture(e.pointerId)});stage.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now(),delta=(e.clientX-lastX)/stage.clientWidth*90;rot+=delta;vel=delta/Math.max(8,now-lastT)*1000;lastX=e.clientX;lastT=now});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>stage.addEventListener(ev,()=>drag=false));addEventListener('resize',render);render();requestAnimationFrame(frame);
+    function route(){document.querySelectorAll('.overlay').forEach(el=>el.classList.toggle('open','#'+el.id===location.hash))}addEventListener('hashchange',route);route();addEventListener('keydown',e=>{if(e.key==='Escape')location.hash=''})
+  </script>
+</body>
+</html>
